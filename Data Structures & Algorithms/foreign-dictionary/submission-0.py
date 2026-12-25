@@ -1,4 +1,3 @@
-import string
 class Solution:
     def foreignDictionary(self, words: List[str]) -> str:
         chars = set()
