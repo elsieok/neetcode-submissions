@@ -1,11 +1,9 @@
 class Solution:
     def foreignDictionary(self, words: List[str]) -> str:
-        chars = set()
         adj = {}
         indegree = {}
         for word in words:
             for char in word:
-                chars.add(char)
                 if char not in adj:
                     adj[char] = set()
                     indegree[char] = 0
@@ -22,25 +20,18 @@ class Solution:
                         indegree[second[j]] += 1
                     break
 
-        q = deque()
-
-        for char in chars:
-            if indegree[char] == 0:
-                q.append(char)
-    
+        q = deque([c for c in indegree if indegree[c] == 0])
         res = ""
 
         while q:
             curr = q.popleft()
             res += curr
-
             for neighbor in adj[curr]:
                 indegree[neighbor] -= 1
-
                 if indegree[neighbor] == 0:
                     q.append(neighbor)
 
-        if len(res) != len(chars):
+        if len(res) != len(indegree):
             return ""
 
         return res
