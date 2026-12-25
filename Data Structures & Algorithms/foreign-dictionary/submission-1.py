@@ -4,7 +4,7 @@ class Solution:
         indegree = {}
         for word in words:
             for char in word:
-                if char not in adj:
+                ## if char not in adj:
                     adj[char] = set()
                     indegree[char] = 0
 
